@@ -448,6 +448,13 @@ config BACKLIGHT_GPIO
 	  If you have a LCD backlight adjustable by GPIO, say Y to enable
 	  this driver.
 
+config BACKLIGHT_GPIO_PWM
+	tristate "Software PWM (hrtimer) GPIO Backlight Driver"
+	depends on GPIOLIB && HIGH_RES_TIMERS
+	help
+	  Generic GPIO backlight driver using an hrtimer-based software PWM
+	  for boards without a hardware PWM output pin.
+
 config BACKLIGHT_LV5207LP
 	tristate "Sanyo LV5207LP Backlight"
 	depends on I2C
